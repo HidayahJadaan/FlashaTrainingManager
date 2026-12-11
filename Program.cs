@@ -20,12 +20,12 @@ namespace SimpleFlashaManagementSystem
             Email = email;
         }
 
-        public virtual GetPersonalInformation() 
+        public virtual string GetPersonalInformation() 
         {
             return $"- {Name} (Email: {Email})";
         }
     }
-    //================================================
+    //================================
     public class Trainee : Person
     {
         public Trainee(int id, string name, string email) : base(id, name ,email)
