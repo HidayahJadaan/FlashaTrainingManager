@@ -1,0 +1,2 @@
+# FlashaTrainingManager
+C# Console Application
