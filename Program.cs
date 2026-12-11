@@ -38,14 +38,34 @@ namespace SimpleFlashaManagementSystem
             return $"- {Name} (Email: {Email})";
         }
     }
-//================================
-public class Course 
+    //================================
+     public class Course 
     {
         public int Id { get; set; } 
         public string Title { get; set; }
         public int Duration { get; set; }
         public int Capacity { get; set; }
         public int AvailableSeats { get; set; }
+//==================================
+        public Course(int id, string title, int duration, int capacity, int availableSeats)
+        {
+            Id = id;
+            Title = title;
+            Duration = duration;
+            Capacity = capacity;
+            AvailableSeats = availableSeats;
+        }
+        //===================================
+        public bool TryReserveSeat() 
+        {
+            if (AvailableSeats <= 0)
+            {
+                return false;
+            }
+          
+                AvailableSeats--;
+                return true;
+        }
     }
     //=========================
     public class Enrollment
@@ -56,45 +76,49 @@ public class Course
     }
 
     //=================================
+    //PART D;
 
+    public interface INotification 
+    {
+        void NotifySuccessMessage(string message);
+        void NotifyERRORMessage(string message);
+    }
+
+
+    public class SimpleNotificationService : INotification
+    {
+        public void NotifySuccessMessage(string message)
+        {
+            Console.WriteLine("[SUCCESS] " + message);
+        }
+
+        public void NotifyERRORMessage(string message)
+        {
+            Console.WriteLine("[ERROR] " + message);
+        }
+    }
+
+
+
+
+
+    //=================================
     internal class Program
     {
           static  List<Trainee> trainees = new List<Trainee>();
           static List<Course> courses = new List<Course>();
           static List<Enrollment> enrollments = new List<Enrollment>();
+            static INotification notifier = new SimpleNotificationService();
 
         static void Main(string[] args)
         {
             ///======================================================
-            courses.Add(new Course 
-            {
-                Id = 1,
-                Title = "Full Stack Development",
-                Duration = 40,
-                Capacity = 20,
-                AvailableSeats = 2
-
-            });
-
-            courses.Add(new Course 
-            {
-                Id=2,
-                Title= "Cyber Security",
-                Duration=30,
-                Capacity=15,
-                AvailableSeats = 5
-
-            });
-            courses.Add(new Course 
-            {
-                Id = 3,
-                Title = "Artificial Intelligence",
-                Duration = 50,
-                Capacity = 25,
-                AvailableSeats = 1
-            });
+            courses.Add(new Course(1, "Full Stack Development", 40, 20, 2));
+            courses.Add(new Course(2, "Cyber Security", 30, 15, 5));
+            courses.Add(new Course(3, "Artificial Intelligence", 50, 25, 1));
 
             //====================================
+
             int choice = 0;
 
             while (choice != 6) 
@@ -173,12 +197,7 @@ public class Course
             Console.Write("Enter Trainee Email: ");
             string email = Console.ReadLine();
             int newId = trainees.Count + 1;
-            Trainee newTrainee = new Trainee
-            {
-                Id = newId,
-                Name = name,
-                Email = email
-            };
+            Trainee newTrainee = new Trainee(newId, name, email);
             trainees.Add(newTrainee);
             Console.WriteLine($"Trainee registered successfully");
 
