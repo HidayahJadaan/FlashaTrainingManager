@@ -26,9 +26,9 @@ namespace SimpleFlashaManagementSystem
 
             //====================================
 
-            int choice = 0;
+            string choice="" ;
 
-            while (choice != 6) 
+            while (choice != "6") 
             {
                 Console.WriteLine("\n=== Simple FLASHA TRAINING CENTER ===");
                 Console.WriteLine("1. List Available Courses"); ;
@@ -39,29 +39,29 @@ namespace SimpleFlashaManagementSystem
                 Console.WriteLine("6. Exit");
 
             Console.WriteLine("Enter Your choice From the Main Menu");
-                choice = int.Parse(Console.ReadLine());
+                choice = Console.ReadLine();
 
-                if (choice == 1)
+                if (choice == "1")
                 {
                     ListAvailabelCourses();
                 }
-                else if (choice == 2) 
+                else if (choice == "2") 
                 {
                     RegisterNewTrainee();
                 }
-                else if (choice == 3)
+                else if (choice == "3")
                 {
                     ListTrainees();
                 }
-                else if (choice == 4) 
+                else if (choice == "4") 
                 {
                     EnrollTraineeInCourse();
                 }
-                else if (choice == 5) 
+                else if (choice == "5") 
                 {
                     ListEnrollmentsReport();
                 }
-                else if (choice == 6)
+                else if (choice == "6")
                 {
                     Console.WriteLine("Thank YOU, Exiting the program...");
                 }
