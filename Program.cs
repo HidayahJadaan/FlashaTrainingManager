@@ -164,7 +164,7 @@ namespace SimpleFlashaManagementSystem
                 return;
             }
 
-            if (course.AvailableSeats <= 0)
+            if (!course.TryReserveSeat())
             {
                 notifier.NotifyERRORMessage("No available seats in the selected course.");
                 return;
