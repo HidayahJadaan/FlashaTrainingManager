@@ -20,7 +20,7 @@ namespace SimpleFlashaManagementSystem
         static void Main(string[] args)
         {
             ///======================================================
-            courses.Add(new Course(1, "Full Stack Development", 40, 20, 2));
+            courses.Add(new Course(1, "Full Stack Development", 40, 20, 1));
             courses.Add(new Course(2, "Cyber Security", 30, 15, 5));
             courses.Add(new Course(3, "Artificial Intelligence", 50, 25, 1));
 
@@ -137,9 +137,10 @@ namespace SimpleFlashaManagementSystem
             //=========================================
             Console.Write("Enter Course ID: ");
             //int courseId = int.Parse(Console.ReadLine());
-            if (!int.TryParse(Console.ReadLine(), out int courseId)) ;
+            if (!int.TryParse(Console.ReadLine(), out int courseId)) 
                 {
                 notifier.NotifyERRORMessage("Inalid Course Id");
+                return;
             }
             //=====================================
             var trainee = trainees.FirstOrDefault(t => t.Id == traineeId);
