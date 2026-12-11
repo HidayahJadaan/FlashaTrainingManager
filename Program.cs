@@ -1,4 +1,6 @@
-﻿using System;
+﻿using SimpleFlashaManagementSystem.Models;
+using SimpleFlashaManagementSystem.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,102 +9,7 @@ using System.Threading.Tasks;
 namespace SimpleFlashaManagementSystem
 {
 
-    public class Person
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Email { get; set; }
-
-        public Person(int id, string name, string email)
-        {
-            Id = id;
-            Name = name;
-            Email = email;
-        }
-
-        public virtual string GetPersonalInformation() 
-        {
-            return $"- {Name} (Email: {Email})";
-        }
-    }
-    //================================
-    public class Trainee : Person
-    {
-        public Trainee(int id, string name, string email) : base(id, name ,email)
-        {
-
-        }
-
-        public override string GetPersonalInformation()
-        {
-            return $"- {Name} (Email: {Email})";
-        }
-    }
-    //================================
-     public class Course 
-    {
-        public int Id { get; set; } 
-        public string Title { get; set; }
-        public int Duration { get; set; }
-        public int Capacity { get; set; }
-        public int AvailableSeats { get; set; }
-//==================================
-        public Course(int id, string title, int duration, int capacity, int availableSeats)
-        {
-            Id = id;
-            Title = title;
-            Duration = duration;
-            Capacity = capacity;
-            AvailableSeats = availableSeats;
-        }
-        //===================================
-        public bool TryReserveSeat() 
-        {
-            if (AvailableSeats <= 0)
-            {
-                return false;
-            }
-          
-                AvailableSeats--;
-                return true;
-        }
-    }
-    //=========================
-    public class Enrollment
-    {
-        public int Id { get; set; }
-        public int TraineeId { get; set; }
-        public int CourseId { get; set; }
-    }
-
-    //=================================
-    //PART D;
-
-    public interface INotification 
-    {
-        void NotifySuccessMessage(string message);
-        void NotifyERRORMessage(string message);
-    }
-
-
-    public class SimpleNotificationService : INotification
-    {
-        public void NotifySuccessMessage(string message)
-        {
-            Console.WriteLine("[SUCCESS] " + message);
-        }
-
-        public void NotifyERRORMessage(string message)
-        {
-            Console.WriteLine("[ERROR] " + message);
-        }
-    }
-
-
-
-
-
-    //=================================
+     //=================================
     internal class Program
     {
           static  List<Trainee> trainees = new List<Trainee>();
