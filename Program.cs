@@ -137,7 +137,7 @@ namespace SimpleFlashaManagementSystem
             //=========================================
             Console.Write("Enter Course ID: ");
             //int courseId = int.Parse(Console.ReadLine());
-            if (!int.TryParse(Console.ReadLine(), out int courseId)
+            if (!int.TryParse(Console.ReadLine(), out int courseId)) ;
                 {
                 notifier.NotifyERRORMessage("Inalid Course Id");
             }
