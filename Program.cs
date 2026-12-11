@@ -7,11 +7,36 @@ using System.Threading.Tasks;
 namespace SimpleFlashaManagementSystem
 {
 
-    public class Trainee 
+    public class Person
     {
         public int Id { get; set; }
         public string Name { get; set; }
         public string Email { get; set; }
+
+        public Person(int id, string name, string email)
+        {
+            Id = id;
+            Name = name;
+            Email = email;
+        }
+
+        public virtual GetPersonalInformation() 
+        {
+            return $"- {Name} (Email: {Email})";
+        }
+    }
+    //================================================
+    public class Trainee : Person
+    {
+        public Trainee(int id, string name, string email) : base(id, name ,email)
+        {
+
+        }
+
+        public override string GetPersonalInformation()
+        {
+            return $"- {Name} (Email: {Email})";
+        }
     }
 //================================
 public class Course 
