@@ -22,7 +22,7 @@ public class Course
         public int Capacity { get; set; }
         public int AvailableSeats { get; set; }
     }
-    //=================================
+    //=========================
     public class Enrollment
     {
         public int Id { get; set; }
