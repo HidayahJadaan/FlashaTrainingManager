@@ -159,18 +159,10 @@ namespace SimpleFlashaManagementSystem
                     Console.WriteLine("Thank YOU, Exiting the program...");
                 }
                 else {
-                    Console.WriteLine("Invalid choice. Please try again."); 
+                    notifier.NotifyERRORMessage("Invalid choice. Please try again."); 
                 }
 
             }
-
-
-
-
-
-
-
-
 
 
 
@@ -194,12 +186,23 @@ namespace SimpleFlashaManagementSystem
             Console.WriteLine("\n--- Register New Trainee ---");
             Console.Write("Enter Trainee Name: ");
             string name = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(name)) 
+            {
+                notifier.NotifyERRORMessage("Name Can't be blank");
+            }
             Console.Write("Enter Trainee Email: ");
             string email = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                notifier.NotifyERRORMessage("Email Can't be blank");
+            }
+
             int newId = trainees.Count + 1;
             Trainee newTrainee = new Trainee(newId, name, email);
             trainees.Add(newTrainee);
-            Console.WriteLine($"Trainee registered successfully");
+            notifier.NotifySuccessMessage($"Trainee registered successfully");
 
         }
         //================================
@@ -210,7 +213,7 @@ namespace SimpleFlashaManagementSystem
             Console.WriteLine("\n--- Trainees List ---");
             foreach (var trainee in trainees) 
             {
-                Console.WriteLine($"- {trainee.Name} (Email: {trainee.Email})");
+                Console.WriteLine(trainee.GetPersonalInformation());
             }
         }
 
@@ -219,35 +222,47 @@ namespace SimpleFlashaManagementSystem
         {
             Console.WriteLine("\n--- Enroll Trainee in Course ---");
             Console.Write("Enter Trainee ID: ");
-            int traineeId = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int traineeId))
+            {
+                notifier.NotifyERRORMessage("Invalid Trainee ID.");
+                return;
+            }
+            //=========================================
             Console.Write("Enter Course ID: ");
-            int courseId = int.Parse(Console.ReadLine());
+            //int courseId = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int courseId)
+                {
+                notifier.NotifyERRORMessage("Inalid Course Id");
+            }
+            //=====================================
             var trainee = trainees.FirstOrDefault(t => t.Id == traineeId);
             var course = courses.FirstOrDefault(c => c.Id == courseId);
             if (trainee == null)
             {
-                Console.WriteLine("Trainee not found.");
+                notifier.NotifyERRORMessage("Trainee not found.");
                 return;
             }
             if (course == null)
             {
-                Console.WriteLine("Course not found.");
+                notifier.NotifyERRORMessage("Course not found.");
                 return;
             }
-            if (course.AvailableSeats <= 0)
-            {
-                Console.WriteLine("No available seats in the selected course.");
-                return;
-            }
-
-            var existingEnrollments = enrollments.Where(e =>e.TraineeId == traineeId
-            && e.CourseId == courseId);
+            var existingEnrollments = enrollments.Where(e => e.TraineeId == traineeId
+        && e.CourseId == courseId);
 
             if (existingEnrollments.Count() > 0)
             {
-                Console.WriteLine("Trainee already enrolled!");
+                notifier.NotifyERRORMessage("Trainee already enrolled!");
                 return;
             }
+
+            if (course.AvailableSeats <= 0)
+            {
+                notifier.NotifyERRORMessage("No available seats in the selected course.");
+                return;
+            }
+
+        
 
             Enrollment newEnrollment = new Enrollment
             {
@@ -257,7 +272,7 @@ namespace SimpleFlashaManagementSystem
             };
             enrollments.Add(newEnrollment);
             course.AvailableSeats--;
-            Console.WriteLine($"Trainee {trainee.Name} enrolled in {course.Title} successfully.");
+            notifier.NotifySuccessMessage($"Trainee {trainee.Name} enrolled in {course.Title} successfully.");
 
 
         }
