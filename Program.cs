@@ -179,7 +179,7 @@ namespace SimpleFlashaManagementSystem
                 CourseId = courseId
             };
             enrollments.Add(newEnrollment);
-            course.AvailableSeats--;
+            //course.AvailableSeats--;
             notifier.NotifySuccessMessage($"Trainee {trainee.Name} enrolled in {course.Title} successfully.");
 
 
